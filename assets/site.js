@@ -34,13 +34,13 @@
     davet:function(d){
       if(!this.ark) return; var m=document.querySelector("main"); if(!m) return;
       var M={
-        tr:["Arkadaşın seni REBUS'a çağırıyor!","10 bölüm bitir, ikiniz de hediye altın ve elmas kazanın. Oyun kodu kendisi bulmazsa DÜELLO > ARKADAŞLAR'a şunu yaz:"],
-        en:["Your friend saved you a spot in REBUS!","Clear 10 levels and you both get free gold and diamonds. If the game doesn't pick up the code, enter it under DUEL > FRIENDS:"],
-        de:["Dein Freund holt dich zu REBUS!","Schaff 10 Level und ihr bekommt beide Gold und Diamanten geschenkt. Falls der Code nicht automatisch erscheint: DUELL > FREUNDE und eingeben:"],
-        es:["¡Tu amigo te espera en REBUS!","Pasa 10 niveles y os lleváis oro y diamantes de regalo los dos. Si el juego no detecta el código, escríbelo en DUELO > AMIGOS:"],
-        fr:["Ton ami t'attend dans REBUS !","Termine 10 niveaux et vous gagnez tous les deux de l'or et des diamants. Si le code n'est pas reconnu, saisis-le dans DUEL > AMIS :"],
-        pt:["Seu amigo tá te chamando pro REBUS!","Passe 10 fases e vocês dois ganham ouro e diamantes. Se o jogo não achar o código sozinho, digite em DUELO > AMIGOS:"],
-        ar:["صديقك يناديك إلى REBUS!","أكمل 10 مراحل وتحصلان معا على ذهب وماسات هدية. إذا لم تتعرف اللعبة على الرمز فاكتبه في المبارزة ثم الأصدقاء:"]};
+        tr:["Arkadaşın seni REBUS'a çağırıyor!","10 bölüm bitir, ikinize de 250 altın + 5 elmas hediye. Oyun kodu kendisi bulmazsa DÜELLO > ARKADAŞLAR'a şunu yaz:"],
+        en:["Your friend saved you a spot in REBUS!","Clear 10 levels and you both get 250 gold + 5 diamonds. If the game doesn't pick up the code, enter it under DUEL > FRIENDS:"],
+        de:["Dein Freund holt dich zu REBUS!","Schaff 10 Level und ihr bekommt beide 250 Gold + 5 Diamanten geschenkt. Falls der Code nicht automatisch erscheint: DUELL > FREUNDE und eingeben:"],
+        es:["¡Tu amigo te espera en REBUS!","Pasa 10 niveles y os lleváis 250 de oro + 5 diamantes cada uno. Si el juego no detecta el código, escríbelo en DUELO > AMIGOS:"],
+        fr:["Ton ami t'attend dans REBUS !","Termine 10 niveaux et vous gagnez chacun 250 or + 5 diamants. Si le code n'est pas reconnu, saisis-le dans DUEL > AMIS :"],
+        pt:["Seu amigo tá te chamando pro REBUS!","Passe 10 fases e cada um ganha 250 de ouro + 5 diamantes. Se o jogo não achar o código sozinho, digite em DUELO > AMIGOS:"],
+        ar:["صديقك يناديك إلى REBUS!","أكمل 10 مراحل ولكل منكما 250 ذهب و5 ماسات هدية. إذا لم تتعرف اللعبة على الرمز فاكتبه في المبارزة ثم الأصدقاء:"]};
       var t=M[d]||M.en, h=document.createElement("p"), n=document.createElement("p"), k=document.createElement("div");
       h.className="alt"; h.textContent=t[0]; n.textContent=t[1]; k.className="kod"; k.dir="ltr"; k.textContent=this.ark;
       var ilk=m.querySelector("h1"); m.insertBefore(h,ilk?ilk.nextSibling:m.firstChild); m.appendChild(n); m.appendChild(k);
