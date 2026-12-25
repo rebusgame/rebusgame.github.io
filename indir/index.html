@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REBUS — Download</title>
-<meta name="description" content="Download REBUS, the picture word puzzle game. Free on Google Play and the App Store.">
+<title>REBUS — Can you solve this?</title>
+<meta name="description" content="Combine two pictures, find the word. Free to play.">
 <link rel="canonical" href="https://rebusgame.github.io/indir/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="REBUS">
-<meta property="og:title" content="REBUS — Picture Word Puzzle">
-<meta property="og:description" content="Combine two pictures, find the word. Free download.">
+<meta property="og:title" content="REBUS — Can you solve this?">
+<meta property="og:description" content="Combine two pictures, find the word. Free to play.">
 <meta property="og:url" content="https://rebusgame.github.io/indir/">
-<meta property="og:image" content="https://rebusgame.github.io/assets/icon.jpg">
+<meta property="og:image" content="https://rebusgame.github.io/assets/kart_en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1533">
 <link rel="icon" type="image/jpeg" href="/assets/icon.jpg">
 <link rel="apple-touch-icon" href="/assets/icon.jpg">
@@ -19,32 +22,27 @@
 </head>
 <body>
 <main>
-  <img class="ikon" src="/assets/icon.jpg" alt="REBUS" width="132" height="132">
+  <img class="soru" id="soru" src="/assets/kart_en.jpg" alt="REBUS" width="1200" height="630">
   <h1>REBUS</h1>
-  <p class="alt" id="aciklama">Combine two pictures, find the word.</p>
+  <p class="alt" id="aciklama">Combine two pictures, find the word. Free to play.</p>
   <div class="dugmeler">
-    <a class="dugme yesil" id="play" href="https://play.google.com/store/apps/details?id=com.unuvargames.rebus">Get it on Google Play</a>
-    <a class="dugme mor" id="ios" href="https://apps.apple.com/app/id6836883587">Download on the App Store</a>
+    <a class="dugme yesil" id="play" href="https://play.google.com/store/apps/details?id=com.unuvargames.rebus">Open in Google Play</a>
+    <a class="dugme mor" id="ios" hidden></a>
   </div>
+  <p id="not"></p>
 </main>
 <footer id="altbilgi"></footer>
+<script>window.REBUS_DIL=null;</script>
 <script src="/assets/site.js"></script>
 <script>
-REBUS.baslat({
-  tr:{a:"İki resmi birleştir, kelimeyi bul. 5 dilde 1500 bölüm, düello ve klanlar.",p:"Google Play'den indir",i:"App Store'dan indir"},
-  en:{a:"Combine two pictures, find the word. 1500 levels in 5 languages, duels and clans.",p:"Get it on Google Play",i:"Download on the App Store"},
-  de:{a:"Kombiniere zwei Bilder, finde das Wort. 1500 Level in 5 Sprachen, Duelle und Clans.",p:"Bei Google Play laden",i:"Im App Store laden"},
-  es:{a:"Combina dos imágenes y encuentra la palabra. 1500 niveles en 5 idiomas, duelos y clanes.",p:"Descargar en Google Play",i:"Descargar en App Store"},
-  fr:{a:"Associe deux images, trouve le mot. 1500 niveaux en 5 langues, duels et clans.",p:"Disponible sur Google Play",i:"Télécharger dans l'App Store"}
-},function(T){
-  var q=new URLSearchParams(location.search);
-  var kaynak=(q.get("s")||"site").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30)||"site";
+REBUS.baslat({"tr": {"a": "İki resmi birleştir, kelimeyi bul. Ücretsiz.", "p": "Google Play'de aç", "i": "App Store'dan indir", "n": "iPhone sürümü çok yakında."}, "en": {"a": "Combine two pictures, find the word. Free to play.", "p": "Open in Google Play", "i": "Download on the App Store", "n": "iPhone version coming very soon."}, "de": {"a": "Kombiniere zwei Bilder, finde das Wort. Kostenlos.", "p": "In Google Play öffnen", "i": "Im App Store laden", "n": "Die iPhone-Version kommt sehr bald."}, "es": {"a": "Combina dos imágenes y encuentra la palabra. Gratis.", "p": "Abrir en Google Play", "i": "Descargar en App Store", "n": "La versión para iPhone llegará muy pronto."}, "fr": {"a": "Associe deux images, trouve le mot. Gratuit.", "p": "Ouvrir dans Google Play", "i": "Télécharger dans l'App Store", "n": "La version iPhone arrive très bientôt."}, "pt": {"a": "Junte duas imagens e descubra a palavra. Grátis.", "p": "Abrir no Google Play", "i": "Baixar na App Store", "n": "A versão para iPhone chega em breve."}, "ar": {"a": "اجمع صورتين واكتشف الكلمة. مجانا.", "p": "افتح في Google Play", "i": "نزل من App Store", "n": "نسخة iPhone قريبا جدا."}},function(T,d){
+  var kaynak=(new URLSearchParams(location.search).get("s")||"paylasim").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);
   var play=REBUS.play("utm_source="+kaynak+"&utm_medium=link");
-  document.getElementById("aciklama").textContent=T.a;
-  var bp=document.getElementById("play"), bi=document.getElementById("ios");
-  bp.href=play; bp.textContent=T.p; bi.textContent=T.i;
-  if(REBUS.android){ bi.hidden=true; location.replace(play); }
-  else if(REBUS.ios){ bp.hidden=true; location.replace(REBUS.APPLE); }
+  var bp=document.getElementById("play"),bi=document.getElementById("ios"),n=document.getElementById("not");
+  document.getElementById("soru").src="/assets/kart_"+d+".jpg"; document.getElementById("aciklama").textContent=T.a;
+  bp.href=play; bp.textContent=T.p; bi.href=REBUS.APPLE; bi.textContent=T.i;
+  if(REBUS.IOS_YAYINDA) bi.hidden=REBUS.android; else if(!REBUS.android) n.textContent=T.n;
+  if(REBUS.ios) bp.hidden=true;
 });
 </script>
 </body>

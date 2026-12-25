@@ -35,3 +35,4 @@ footer nav a{margin:0 6px;display:inline-block}
 .diller button{background:none;border:1px solid var(--cizgi);color:var(--soluk);border-radius:8px;padding:3px 8px;margin:2px;font-family:inherit;font-size:12px;cursor:pointer}
 .diller button.secili{color:#3b2300;background:var(--altin)}
 [hidden]{display:none!important}
+.soru{width:100%;height:auto;border-radius:16px;display:block;margin:0 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}

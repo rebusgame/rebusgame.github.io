@@ -11,7 +11,10 @@
 <meta property="og:title" content="REBUS — Picture Word Puzzle">
 <meta property="og:description" content="Combine two pictures, find the word. Free on Google Play and the App Store.">
 <meta property="og:url" content="https://rebusgame.github.io/">
-<meta property="og:image" content="https://rebusgame.github.io/assets/icon.jpg">
+<meta property="og:image" content="https://rebusgame.github.io/assets/kart_en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1533">
 <link rel="icon" type="image/jpeg" href="/assets/icon.jpg">
 <link rel="apple-touch-icon" href="/assets/icon.jpg">
@@ -25,7 +28,7 @@
   <p id="aciklama">Combine two pictures, find the word.</p>
   <div class="dugmeler">
     <a class="dugme yesil" id="play" href="https://play.google.com/store/apps/details?id=com.unuvargames.rebus">Get it on Google Play</a>
-    <a class="dugme mor" id="ios" href="https://apps.apple.com/app/id6836883587">Download on the App Store</a>
+    <a class="dugme mor" id="ios" hidden href="https://apps.apple.com/app/id6836883587">Download on the App Store</a>
   </div>
   <ul class="ozellik" id="ozellik"></ul>
 </main>
@@ -49,7 +52,7 @@ REBUS.baslat({
   document.getElementById("aciklama").textContent=T.a;
   var bp=document.getElementById("play"), bi=document.getElementById("ios");
   bp.textContent=T.p; bp.href=REBUS.play("utm_source=site&utm_medium=anasayfa");
-  bi.textContent=T.i;
+  bi.textContent=T.i; bi.hidden=!REBUS.IOS_YAYINDA;
   if(REBUS.ios) bp.parentNode.insertBefore(bi,bp);
   document.getElementById("ozellik").innerHTML=T.o.map(function(x){return "<li>"+x+"</li>";}).join("");
 });
