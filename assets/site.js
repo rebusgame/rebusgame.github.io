@@ -34,16 +34,17 @@
     davet:function(d){
       if(!this.ark) return; var m=document.querySelector("main"); if(!m) return;
       var M={
-        tr:["Arkadaşın seni REBUS'a çağırıyor!","10 bölüm bitir, ikinize de 250 altın + 5 elmas hediye. Oyun kodu kendisi bulmazsa DÜELLO > ARKADAŞLAR'a şunu yaz:"],
-        en:["Your friend saved you a spot in REBUS!","Clear 10 levels and you both get 250 gold + 5 diamonds. If the game doesn't pick up the code, enter it under DUEL > FRIENDS:"],
-        de:["Dein Freund holt dich zu REBUS!","Schaff 10 Level und ihr bekommt beide 250 Gold + 5 Diamanten geschenkt. Falls der Code nicht automatisch erscheint: DUELL > FREUNDE und eingeben:"],
-        es:["¡Tu amigo te espera en REBUS!","Pasa 10 niveles y os lleváis 250 de oro + 5 diamantes cada uno. Si el juego no detecta el código, escríbelo en DUELO > AMIGOS:"],
-        fr:["Ton ami t'attend dans REBUS !","Termine 10 niveaux et vous gagnez chacun 250 or + 5 diamants. Si le code n'est pas reconnu, saisis-le dans DUEL > AMIS :"],
-        pt:["Seu amigo tá te chamando pro REBUS!","Passe 10 fases e cada um ganha 250 de ouro + 5 diamantes. Se o jogo não achar o código sozinho, digite em DUELO > AMIGOS:"],
-        ar:["صديقك يناديك إلى REBUS!","أكمل 10 مراحل ولكل منكما 250 ذهب و5 ماسات هدية. إذا لم تتعرف اللعبة على الرمز فاكتبه في المبارزة ثم الأصدقاء:"]};
-      var t=M[d]||M.en, h=document.createElement("p"), n=document.createElement("p"), k=document.createElement("div");
-      h.className="alt"; h.textContent=t[0]; n.textContent=t[1]; k.className="kod"; k.dir="ltr"; k.textContent=this.ark;
-      var ilk=m.querySelector("h1"); m.insertBefore(h,ilk?ilk.nextSibling:m.firstChild); m.appendChild(n); m.appendChild(k);
+        tr:["Arkadaşın seni REBUS'a çağırıyor!","İkinize de 250 altın + 5 elmas","10 bölüm bitir, hediyeniz gelsin.","Oyun kodu kendisi bulmazsa DÜELLO > ARKADAŞLAR'a şunu yaz:"],
+        en:["Your friend saved you a spot in REBUS!","250 gold + 5 diamonds for both of you","Clear 10 levels and the gift is yours.","If the game doesn't pick up the code, enter it under DUEL > FRIENDS:"],
+        de:["Dein Freund holt dich zu REBUS!","250 Gold + 5 Diamanten für euch beide","Schaff 10 Level, dann kommt das Geschenk.","Falls der Code nicht automatisch erscheint: DUELL > FREUNDE und eingeben:"],
+        es:["¡Tu amigo te espera en REBUS!","250 de oro + 5 diamantes para cada uno","Pasa 10 niveles y el regalo es vuestro.","Si el juego no detecta el código, escríbelo en DUELO > AMIGOS:"],
+        fr:["Ton ami t'attend dans REBUS !","250 or + 5 diamants pour chacun","Termine 10 niveaux et le cadeau est à vous.","Si le code n'est pas reconnu, saisis-le dans DUEL > AMIS :"],
+        pt:["Seu amigo tá te chamando pro REBUS!","250 de ouro + 5 diamantes pra cada um","Passe 10 fases e o presente é de vocês.","Se o jogo não achar o código sozinho, digite em DUELO > AMIGOS:"],
+        ar:["صديقك يناديك إلى REBUS!","250 ذهب و5 ماسات لكل منكما","أكمل 10 مراحل والهدية لكما.","إذا لم تتعرف اللعبة على الرمز فاكتبه في المبارزة ثم الأصدقاء:"]};
+      var t=M[d]||M.en, y=function(e,s,x){var p=document.createElement(e); if(s) p.className=s; p.textContent=x; return p;};
+      var ilk=m.querySelector("h1"), son=ilk?ilk.nextSibling:m.firstChild;
+      m.insertBefore(y("p","alt",t[0]),son); m.insertBefore(y("div","hediye","\uD83C\uDF81 "+t[1]),son); m.insertBefore(y("p","",t[2]),son);
+      var k=y("div","kod",this.ark); k.dir="ltr"; m.appendChild(y("p","",t[3])); m.appendChild(k);
     },
     baslat:function(M,ciz){
       var d=dilBul(); if(!M[d]) d="en"; var T=M[d]; document.documentElement.lang=d; document.documentElement.dir=d==="ar"?"rtl":"ltr";

@@ -36,3 +36,4 @@ footer nav a{margin:0 6px;display:inline-block}
 .diller button.secili{color:#3b2300;background:var(--altin)}
 [hidden]{display:none!important}
 .soru{width:100%;height:auto;border-radius:16px;display:block;margin:0 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.hediye{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,var(--altin),var(--altin2));color:#3b2300;font-weight:800;font-size:18px;line-height:1.3}
