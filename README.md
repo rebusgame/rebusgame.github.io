@@ -4,7 +4,7 @@ REBUS resmi web sitesi — https://rebusgame.github.io
 
 | Yol | İçerik |
 |---|---|
-| `/` | Ana sayfa (5 dil, Google Play + App Store) |
+| `/` | Ana sayfa (7 dil, Google Play + App Store) |
 | `/indir/` | İndirme yönlendirmesi (Android → Play, iPhone → App Store) |
 | `/duel/` | Düello daveti (`?k=KOD`) |
 | `/support/` | Destek |
